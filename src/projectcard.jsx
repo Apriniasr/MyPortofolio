@@ -118,18 +118,18 @@ function ProjectCardCarousel({ project }) {
 export default function ProjectSection () {
     return (
     <section id='project' className="scroll-mt-30 mb-20">
-        <h2 className='text-black font-bold text-4xl font-outfit shadow-xl mb-10'>My Project</h2>
+        <h2 className='text-black font-bold text-4xl font-outfit shadow-xl mb-10 reveal-fade'>My Project</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="md:col-span-2">
+            <div className="md:col-span-2 reveal-fade">
                 <ProjectCardCarousel project={projectsData[0]} />
             </div>
-            <div className="md:col-span-1">
+            <div className="md:col-span-1 reveal-fade">
                 <ProjectCardCarousel project={projectsData[1]} />
             </div>
-            <div className="md:col-span-1">
+            <div className="md:col-span-1 reveal-fade">
                 <ProjectCardCarousel project={projectsData[2]} />
             </div>
-            <div className="md:col-span-2">
+            <div className="md:col-span-2 reveal-fade">
                 <ProjectCardCarousel project={projectsData[3]} />
             </div>
         </div>

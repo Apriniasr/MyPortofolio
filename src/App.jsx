@@ -1,9 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ProjectSection from './projectcard';
 import AchievementSection from './achievementcard';
 
 export default function App() {
   const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          } else {
+            entry.target.classList.remove('active');
+          }
+        });
+      },
+      { threshold: 0, rootMargin: '0px 0px 0px 0px' } 
+    );
+
+    const elements = document.querySelectorAll('.reveal-fade, .reveal-left, .reveal-right');
+    elements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#feb0d1]">
@@ -39,7 +58,7 @@ export default function App() {
         )}
       </header>
       
-      <div className="w-full md:max-w-7xl mx-auto py-2 md:py-16 px-12 lg:px-20">
+      <div className="w-full md:max-w-7xl mx-auto py-2 md:py-16 px-12 lg:px-20 animate-slide-up">
       {/* Introduction */}
           <div className="flex flex-col sm:flex-row gap-6 items-start py-14 mb-20">
             <div className="w-full md:w-1/3 flex flex-col items-center animate-slide-left">
@@ -97,7 +116,7 @@ export default function App() {
           </div>
         
           {/* About Me */}
-          <section id='about' className='scroll-mt-30 mb-20'>
+          <section id='about' className='scroll-mt-30 mb-20 reveal-fade'>
             <h2 className='text-black font-bold text-4xl font-outfit shadow-xl'>My Background</h2>
             <div className='flex flex-col md:flex-row justify-between items-center gap-0 md:gap-6'>
               <div className='w-full md:w-4/7'>
@@ -132,21 +151,22 @@ export default function App() {
                   while also exploring Back-End Development, database management, and REST API integration.
                 </p>
               </div>
-
             </div>
           </section>
 
           {/* Projects */}
-          <ProjectSection />          
+          <ProjectSection /> 
+                  
 
           {/* Achievement */}
           <AchievementSection />
+          
 
           {/* Contact */}
-          <section id='contact' className='scroll-mt-30 mb-20'>
+          <section id='contact' className='scroll-mt-30 mb-20 reveal-fade'>
             <h2 className='text-black font-bold text-4xl font-outfit shadow-xl items-center'>Get in Touch</h2>
             <div className="rounded-3xl shadow-xl backdrop-blur-xs mt-5 py-12">
-              <div className='grid grid-cols-2 items-center'>
+              <div className='grid grid-row md:grid-cols-2 items-center'>
                 <div className='col-span-1'>
                   <h2 className="px-12 text-2xl md:text-4xl font-outfit font-bold mb-4">
                     Let's Work Together!
@@ -189,7 +209,7 @@ export default function App() {
           </section>
 
           {/* Footer */}
-          <footer className="border-t border-slate-900 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+          <footer className="reveal-fade border-t border-slate-900 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
             <p>&copy; {new Date().getFullYear()} Frontend Developer. All rights reserved.</p>
             <div className="flex gap-6">
              <span className="text-slate-600 font-normal px-2">

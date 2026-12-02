@@ -58,7 +58,17 @@ html {
   animation: slideInRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Delay Waktu Masuk */
 .animate-delay-100 { animation-delay: 0.15s; }
 .animate-delay-200 { animation-delay: 0.3s; }
 .animate-delay-300 { animation-delay: 0.45s; }
+
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(20px); 
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-fade.active {
+  opacity: 1;
+  transform: translateY(0);
+}

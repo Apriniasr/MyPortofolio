@@ -72,12 +72,11 @@ export default function AchievementSection() {
 
   return (
     <section id="achieve" className="scroll-mt-30 mb-20">
-      <h2 className="text-black font-bold text-4xl font-outfit shadow-xl">
+      <h2 className="text-black font-bold text-4xl font-outfit shadow-xl reveal-fade">
         Achievements & Certifications
       </h2>
 
-      {/* Layout Piramida Terbalik (3 Atas, 2 Bawah) */}
-      <div className="flex flex-wrap justify-center gap-6 mt-10 ">
+      <div className="flex flex-wrap justify-center gap-6 mt-10 reveal-fade">
         {achievementsData.map((item) => (
           <AchievementCard
             key={item.id}
@@ -105,7 +104,6 @@ export default function AchievementSection() {
             </button>
 
             <div className="flex flex-col md:flex-row gap-6 items-center">
-              {/* Gambar Sertifikat Utuh */}
               <div className="w-full bg-slate-100/70 rounded-2xl p-2 flex justify-center">
                 <img
                   src={selectedAchievement.image}
